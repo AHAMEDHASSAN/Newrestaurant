@@ -1,0 +1,186 @@
+.favorite-menu {
+    padding: 100px 5%;
+    background-color: var(--white);
+    position: relative;
+    overflow: visible;
+    z-index: 4;
+}
+
+.menu-container {
+    max-width: 1210px;
+    margin: 0 auto;
+}
+
+.menu-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 80px;
+}
+
+.sub-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.main-title {
+    font-size: 56px;
+    color: var(--primary-color);
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.main-title em {
+    font-style: italic;
+    font-weight: 400;
+    font-family: var(--heading-font);
+}
+
+.header-desc {
+    color: var(--text-color);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Dish Grid */
+.dish-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.dish-card {
+    text-align: center;
+    opacity: 0;
+    animation-duration: 1.6s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-fill-mode: forwards;
+}
+
+.favorite-menu.visible .dish-card.start {
+    animation-name: slideFromBottom;
+    animation-delay: 0.2s;
+}
+
+.favorite-menu.visible .dish-card.center {
+    animation-name: slideFromTop;
+    animation-delay: 0.4s;
+}
+
+.favorite-menu.visible .dish-card.end {
+    animation-name: slideFromBottom;
+    animation-delay: 0.6s;
+}
+
+.dish-img-container {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    margin: 0 auto 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dish-img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    z-index: 2;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dish-card.center .dish-img {
+    transform: translateY(-220%);
+    opacity: 0;
+    transition:
+        transform 1.3s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.favorite-menu.visible .dish-card.center .dish-img {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Hover effects and decorative backgrounds removed as per request */
+
+.dish-info {
+    padding: 0 10px;
+}
+
+.dish-name {
+    font-size: 24px;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.dish-price {
+    font-family: var(--heading-font);
+    font-size: 20px;
+    color: var(--accent-color);
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.dish-desc {
+    font-size: 14px;
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+@keyframes slideFromBottom {
+    from {
+        opacity: 0;
+        transform: translateY(80px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes slideFromTop {
+    from {
+        opacity: 0;
+        transform: translateY(-80px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 991px) {
+    .dish-grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+
+    .main-title {
+        font-size: 42px;
+    }
+
+    .favorite-menu {
+        padding: 80px 5%;
+    }
+}
+
+@media (max-width: 576px) {
+    .main-title {
+        font-size: 32px;
+    }
+
+    .dish-img-container {
+        width: 200px;
+        height: 200px;
+    }
+}

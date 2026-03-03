@@ -1,0 +1,49 @@
+<section class="reservation-section">
+    <div class="reservation-container">
+        <div class="section-header">
+            <span class="sub-title">Reserve Your Table</span>
+            <h2 class="reservation-title">Book Your <span>Table</span> Now</h2>
+        </div>
+
+        <form class="reservation-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <input type="text" placeholder="Your Name" id="name">
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email" id="email">
+                </div>
+                <div class="form-group">
+                    <input type="tel" placeholder="Telephone" id="phone">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <div class="select-wrapper">
+                        <select id="person">
+                            <option value="" disabled selected>Many Person</option>
+                            <option value="1">1 Person</option>
+                            <option value="2">2 Persons</option>
+                            <option value="3">3 Persons</option>
+                            <option value="4">4 Persons</option>
+                            <option value="5+">5+ Persons</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <input type="text" placeholder="Time" id="time" onfocus="(this.type='time')"
+                        onblur="(this.type='text')">
+                </div>
+                <div class="form-group">
+                    <input type="text" placeholder="Date" id="date" onfocus="(this.type='date')"
+                        onblur="(this.type='text')">
+                </div>
+            </div>
+
+            <div class="form-submit">
+                <button type="submit" class="btn-book">BOOK A TABLE</button>
+            </div>
+        </form>
+    </div>
+</section>

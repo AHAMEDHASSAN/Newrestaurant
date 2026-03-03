@@ -1,0 +1,57 @@
+<section class="incredible-food" id="menu" #incredibleSection [class.visible]="isVisible()">
+    <div class="incredible-container">
+        <div class="headline">
+            <span class="kicker">Tasty &amp; Fresh</span>
+            <h2 class="title">Our Incredible <em>Food</em></h2>
+            <p class="subtitle">
+                Discover our full selection of soups, grills, noodles and sushi, crafted to satisfy every craving.
+            </p>
+        </div>
+
+        <div class="menu-type-toggles">
+            <button type="button" class="menu-type-btn" [class.active]="activeMenuType() === 'japanese'"
+                (click)="selectMenuType('japanese')">
+                Asian &amp; Japanese Menu
+            </button>
+            <button type="button" class="menu-type-btn" [class.active]="activeMenuType() === 'chinese'"
+                (click)="selectMenuType('chinese')">
+                Chinese Menu
+            </button>
+        </div>
+
+        <div class="category-tabs">
+            <button type="button" class="tab-btn" *ngFor="let category of categories()"
+                [class.active]="category.id === activeCategory()" (click)="selectCategory(category.id)">
+                <span class="label">{{ category.label }}</span>
+            </button>
+        </div>
+
+        <div class="menu-layout" *ngIf="columns()[0].length || columns()[1].length">
+            <div class="menu-column" *ngFor="let col of columns(); let i = index" [class.left]="i === 0"
+                [class.right]="i === 1">
+                <div class="menu-group" *ngFor="let group of col">
+                    <h3 class="group-title">{{ group.title }}</h3>
+                    <div class="menu-item" *ngFor="let item of group.items">
+                        <div class="item-img" *ngIf="item.image">
+                            <img [src]="item.image" [alt]="item.name" (error)="onImageError($event)">
+                        </div>
+                        <div class="item-info">
+                            <div class="item-main">
+                                <span class="item-name">{{ item.name }}</span>
+                                <span class="item-dots"></span>
+                                <span class="item-price" *ngIf="item.price" [appCountUp]="item.price"
+                                    [shouldCount]="isVisible()">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="view-all-wrapper">
+            <button type="button" class="view-all-btn">
+                View Full Menu
+            </button>
+        </div>
+    </div>
+</section>

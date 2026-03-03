@@ -1,0 +1,457 @@
+.main-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: transparent;
+  padding: 12px 0;
+  transition: all 0.3s ease;
+}
+
+.header-container {
+  max-width: 1210px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 15px;
+  /* Matches standard container padding */
+}
+
+.logo {
+  margin-right: 0;
+  /* No auto here so we can control other elements */
+}
+
+.nav-links {
+  margin-left: auto;
+  /* Pushes the entire menu to the right */
+  margin-right: 40px;
+  /* Space before the hamburger */
+}
+
+/* Hide mobile-only content on desktop */
+.mobile-close,
+.mobile-logo,
+.mobile-socials,
+.mobile-contact {
+  display: none;
+}
+
+.logo img {
+  height: 80px;
+  /* Adjust based on logo size */
+  width: auto;
+}
+
+.nav-links ul {
+  display: flex;
+  gap: 15px;
+  /* Reduced from 30px */
+}
+
+.nav-links ul li a {
+  font-family: var(--body-font);
+  font-size: 13px;
+  /* Reduced from 14px */
+  font-weight: 600;
+  color: var(--primary-color);
+  letter-spacing: 0.5px;
+  /* Reduced from 1px */
+  padding: 5px 0;
+  position: relative;
+}
+
+.nav-links ul li a.active,
+.nav-links ul li a:hover {
+  color: var(--accent-color);
+}
+
+/* Mega Menu Base Styling */
+.has-mega-menu {
+  position: static;
+}
+
+.mega-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: rgba(19, 27, 45, 0.95);
+  backdrop-filter: blur(15px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  padding: 60px 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1000;
+}
+
+.has-mega-menu:hover .mega-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.mega-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+  padding: 0 30px;
+}
+
+.mega-column h3 {
+  font-family: var(--heading-font);
+  font-size: 18px;
+  color: var(--accent-color);
+  margin-bottom: 25px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  position: relative;
+  border: none;
+}
+
+.mega-column ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mega-column ul li {
+  list-style: none;
+}
+
+.mega-column ul li a {
+  color: rgba(255, 255, 255, 0.7) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  transition: 0.3s !important;
+  letter-spacing: 0.5px !important;
+  padding: 0 !important;
+}
+
+.mega-column ul li a::after {
+  display: none !important;
+}
+
+.has-mega-menu ul li a:hover {
+  color: var(--white) !important;
+  padding-left: 5px !important;
+}
+
+.mobile-only {
+  display: none;
+}
+
+/* Mobile Mega Menu Responsive */
+@media (max-width: 991px) {
+  .mobile-only {
+    display: block;
+    float: right;
+    margin-top: 5px;
+    font-size: 14px;
+    transition: 0.3s;
+  }
+
+  .mega-menu {
+    position: relative;
+    top: 0;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    background: transparent;
+    backdrop-filter: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    width: 100%;
+    display: none;
+    /* Only show when parent MENU is clicked or active */
+  }
+
+  .has-mega-menu:hover .mega-menu {
+    transform: none;
+  }
+
+  .has-mega-menu.active-mobile .mega-menu {
+    display: block;
+  }
+
+  .has-mega-menu.active-mobile>a i {
+    transform: rotate(180deg);
+    color: var(--accent-color);
+  }
+
+  .mega-container {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0;
+  }
+
+  .mega-column {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .mega-column h3 {
+    padding: 15px 0;
+    margin-bottom: 0;
+    font-size: 16px;
+    color: var(--white);
+    cursor: pointer;
+    white-space: normal;
+    border: none;
+  }
+
+  .mega-column h3::after {
+    display: none;
+  }
+
+  .mega-column.active h3 {
+    color: var(--accent-color);
+  }
+
+  .mega-column.active .mobile-only {
+    transform: rotate(180deg);
+    color: var(--accent-color);
+  }
+
+  .mega-column ul {
+    height: 0;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    padding-left: 15px;
+    gap: 10px;
+  }
+
+  .mega-column ul.open {
+    height: auto;
+    padding-bottom: 20px;
+    margin-top: 10px;
+  }
+
+  .mega-column ul li a {
+    font-size: 15px !important;
+    opacity: 0.8;
+  }
+}
+
+.nav-links ul li a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent-color);
+  transition: width 0.3s ease;
+}
+
+.nav-links ul li a:hover::after,
+.nav-links ul li a.active::after {
+  width: 100%;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.btn-book {
+  padding: 12px 25px;
+  background-color: var(--primary-color);
+  color: var(--white);
+  font-family: var(--body-font);
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 4px;
+  letter-spacing: 1px;
+}
+
+.btn-book:hover {
+  background-color: var(--accent-color);
+  color: var(--white);
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 2px;
+  background-color: var(--primary-color);
+  transition: 0.3s;
+}
+
+/* Mobile Responsive */
+@media (max-width: 991px) {
+  .header-container {
+    padding: 0 20px;
+  }
+
+  .logo img {
+    height: 40px;
+    /* Slightly smaller for mobile */
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    left: 0;
+    /* Use left: 0 for absolute start */
+    width: 100vw;
+    /* Use vw to be absolutely sure of viewport width */
+    height: 100vh;
+    margin: 0;
+    background-color: #131b2d;
+    display: flex;
+    flex-direction: column;
+    padding: 40px 20px;
+    transform: translateX(100%);
+    visibility: hidden;
+    /* Total hiding */
+    pointer-events: none;
+    /* No interference */
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 2000;
+    overflow-y: auto;
+    border: none;
+    outline: none;
+  }
+
+  .nav-links.active {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  /* Style for main nav items inside mobile menu */
+  .mobile-menu-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 40px;
+  }
+
+  .mobile-close {
+    display: block;
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+  }
+
+  .mobile-logo {
+    display: block;
+    margin-top: 20px;
+  }
+
+  .mobile-logo img {
+    height: 80px;
+    width: auto;
+    /* Advanced filter: Invert turns black text to white and red to cyan. 
+           Hue-rotate(180deg) turns cyan back to red while white stays white. */
+    filter: invert(1) hue-rotate(180deg) brightness(1.2) contrast(1.2);
+  }
+
+  .nav-links ul.main-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .nav-links ul.main-nav li a {
+    color: white;
+    font-size: 18px;
+    letter-spacing: 2px;
+  }
+
+  .nav-links ul.main-nav li a.active {
+    color: white;
+    border-bottom: 2px solid var(--accent-color);
+  }
+
+  .mobile-socials {
+    display: flex;
+    gap: 25px;
+    margin-top: 10px;
+  }
+
+  .mobile-socials a {
+    color: white;
+    font-size: 20px;
+    transition: 0.3s;
+  }
+
+  .mobile-socials a:hover {
+    color: var(--accent-color);
+  }
+
+  .mobile-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    text-align: center;
+    margin-top: 20px;
+    width: 100%;
+    color: white;
+  }
+
+  .contact-item i {
+    color: var(--accent-color);
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+
+  .contact-item h3 {
+    font-family: var(--heading-font);
+    font-size: 20px;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: white;
+    /* Ensure heading is white */
+  }
+
+  .contact-item p {
+    font-family: var(--body-font);
+    font-size: 14px;
+    color: white;
+    /* Ensure text is white */
+    opacity: 0.9;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .hamburger.open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .hamburger.open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger.open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .btn-book {
+    display: none;
+  }
+}

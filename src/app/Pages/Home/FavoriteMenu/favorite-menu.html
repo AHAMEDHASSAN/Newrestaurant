@@ -1,0 +1,26 @@
+<section class="favorite-menu" #menuSection [class.visible]="isVisible()">
+    <div class="menu-container">
+        <div class="menu-header">
+            <span class="sub-title">Chef Choice</span>
+            <h2 class="main-title">Our Favorite <em>Menu</em></h2>
+            <p class="header-desc">
+                Experience the finest culinary creations selected by our master chefs,
+                blending traditional Japanese techniques with modern flair.
+            </p>
+        </div>
+
+        <div class="dish-grid">
+            <div class="dish-card" *ngFor="let dish of featuredDishes; let i = index" [class.start]="i === 0"
+                [class.center]="i === 1" [class.end]="i === 2">
+                <div class="dish-img-container">
+                    <img [src]="dish.image" [alt]="dish.name" class="dish-img">
+                </div>
+                <div class="dish-info">
+                    <h3 class="dish-name">{{dish.name}}</h3>
+                    <div class="dish-price">{{dish.price}}</div>
+                    <p class="dish-desc">{{dish.description}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

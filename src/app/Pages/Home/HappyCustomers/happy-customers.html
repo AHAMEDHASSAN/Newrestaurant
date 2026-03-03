@@ -1,0 +1,37 @@
+<section class="happy-customers">
+    <div class="happy-container">
+        <div class="image-side">
+            <img src="HappyCustomers.png" alt="Chefs preparing sushi" />
+        </div>
+
+        <div class="content-side">
+            <div class="content-inner">
+                <span class="kicker">Testimonial</span>
+                <h2 class="title">
+                    Happy <em>Customers</em>
+                </h2>
+                <p class="quote">
+                    {{ active().quote }}
+                </p>
+
+                <div class="rating">
+                    <span class="star" *ngFor="let _ of [1,2,3,4,5]">★</span>
+                </div>
+
+                <div class="author">
+                    <div class="name">{{ active().name }}</div>
+                    <div class="role">{{ active().role }}</div>
+                </div>
+
+                <div class="pagination">
+                    <button type="button" class="nav-btn prev" (click)="prev()">
+                        ‹
+                    </button>
+                    <button type="button" class="nav-btn next" (click)="next()">
+                        ›
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

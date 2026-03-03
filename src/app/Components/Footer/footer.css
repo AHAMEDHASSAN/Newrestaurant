@@ -1,0 +1,139 @@
+.footer {
+    background-color: var(--button-bg);
+    /* Dark navy */
+    color: var(--white);
+    padding: 100px 0 30px;
+    font-family: var(--body-font);
+}
+
+.footer-container {
+    max-width: 1210px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 80px;
+    align-items: center;
+}
+
+/* Brand Column */
+.footer-logo {
+    font-family: var(--heading-font);
+    font-size: 32px;
+    color: var(--white);
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+}
+
+.footer-desc {
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 30px;
+    max-width: 400px;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+}
+
+.social-links a {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--white);
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+/* logo Column */
+.logo-col {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer-mid-logo {
+    max-width: 180px;
+    height: auto;
+}
+
+/* Titles */
+.col-title {
+    font-family: var(--heading-font);
+    font-size: 20px;
+    color: var(--white);
+    margin-bottom: 35px;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.col-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 30px;
+    height: 2px;
+    background-color: var(--accent-color);
+}
+
+/* Contact Info */
+.contact-info li {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.info-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.contact-info p {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.4;
+}
+
+/* Bottom Bar */
+.footer-bottom {
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+
+.footer-bottom p {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .footer {
+        padding: 80px 0 30px;
+    }
+}

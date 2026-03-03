@@ -1,0 +1,73 @@
+<header class="main-header">
+    <div class="header-container">
+        <div class="logo">
+            <img src="Logo.png" alt="Clamori Logo">
+        </div>
+
+        <!-- Restore nav-links INSIDE header-container for desktop flex to work -->
+        <nav class="nav-links" [class.active]="isMenuOpen">
+            <!-- Close Button for Mobile -->
+            <div class="mobile-close" (click)="toggleMenu()">
+                <i class="fas fa-times"></i>
+            </div>
+
+            <!-- Mobile Menu Content -->
+            <div class="mobile-menu-content">
+                <div class="mobile-logo">
+                    <img src="Logo.png" alt="Shokusei Logo">
+                </div>
+
+                <ul class="main-nav">
+                    <li><a href="#home" [class.active]="activeSection() === 'home'" (click)="toggleMenu()">HOME</a></li>
+                    <li><a href="#about" [class.active]="activeSection() === 'about'" (click)="toggleMenu()">ABOUT</a>
+                    </li>
+                    <li><a href="#favorites" [class.active]="activeSection() === 'favorites'"
+                            (click)="toggleMenu()">FAVORITES</a></li>
+                    <li><a href="#menu" [class.active]="activeSection() === 'menu'" (click)="toggleMenu()">MENU</a></li>
+                    <li><a href="#testimonials" [class.active]="activeSection() === 'testimonials'"
+                            (click)="toggleMenu()">TESTIMONIALS</a></li>
+                    <li><a href="#blog" [class.active]="activeSection() === 'blog'" (click)="toggleMenu()">BLOG</a></li>
+                    <li><a href="#gallery" [class.active]="activeSection() === 'gallery'"
+                            (click)="toggleMenu()">GALLERY</a></li>
+                    <li><a href="#reservation" [class.active]="activeSection() === 'reservation'"
+                            (click)="toggleMenu()">RESERVATION</a></li>
+                    <li><a href="#contact" [class.active]="activeSection() === 'contact'"
+                            (click)="toggleMenu()">CONTACT</a></li>
+                </ul>
+
+                <div class="mobile-socials">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+
+                <div class="mobile-contact">
+                    <div class="contact-item">
+                        <i class="fas fa-location-dot"></i>
+                        <h3>Location</h3>
+                        <p>Jl. Sunset Road No.108A, Kuta, Bali</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <h3>Phone</h3>
+                        <p>(+62) 8123 456 6789</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope-open-text"></i>
+                        <h3>Email</h3>
+                        <p>info@shokusei.com</p>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="header-actions">
+            <div class="hamburger" (click)="toggleMenu()" [class.open]="isMenuOpen">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+</header>
