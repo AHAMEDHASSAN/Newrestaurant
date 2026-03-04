@@ -1,5 +1,5 @@
 .main-header {
-  position: fixed;
+  position: absolute;
   top: 0;
   left: 0;
   width: 100%;
@@ -40,7 +40,7 @@
 }
 
 .logo img {
-  height: 80px;
+  height: 100px;
   /* Adjust based on logo size */
   width: auto;
 }
@@ -301,7 +301,7 @@
   }
 
   .logo img {
-    height: 40px;
+    height: 50px;
     /* Slightly smaller for mobile */
   }
 
@@ -361,7 +361,7 @@
   }
 
   .mobile-logo img {
-    height: 80px;
+    height: 100px;
     width: auto;
     /* Advanced filter: Invert turns black text to white and red to cyan. 
            Hue-rotate(180deg) turns cyan back to red while white stays white. */

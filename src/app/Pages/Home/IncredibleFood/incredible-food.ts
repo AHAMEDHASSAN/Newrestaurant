@@ -1,11 +1,11 @@
 import { CommonModule } from '@angular/common';
 import {
-    AfterViewInit,
-    Component,
-    ElementRef,
-    ViewChild,
-    computed,
-    signal,
+  AfterViewInit,
+  Component,
+  ElementRef,
+  ViewChild,
+  computed,
+  signal,
 } from '@angular/core';
 import { CountUpDirective } from '../../../directives/count-up.directive';
 
@@ -67,6 +67,7 @@ export class IncredibleFoodComponent implements AfterViewInit {
 
   readonly activeCategory = signal<string>('soups');
   readonly isVisible = signal(false);
+  readonly itemsLimit = signal<number>(8);
   readonly defaultFallbackImage = 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=80';
 
   onImageError(event: Event): void {
@@ -93,7 +94,7 @@ export class IncredibleFoodComponent implements AfterViewInit {
         items: [
           { name: 'Fried Shrimp & Salmon (4 Pcs)', price: '160', image: 'https://images.unsplash.com/photo-1551248429-40975aa49f46?auto=format&fit=crop&w=400&q=80' },
           { name: 'Spring Veggie (4 Pcs)', price: '90', image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=80' },
-          { name: 'Shrimp Konafa (4 Pcs)', price: '220', image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80' },
+          { name: 'Shrimp Konafa (4 Pcs)', price: '220', image: 'shrimp kunafa.JPG' },
           { name: 'Shrimp Dynamite (8 Pcs)', price: '200', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80' },
         ],
       },
@@ -102,7 +103,7 @@ export class IncredibleFoodComponent implements AfterViewInit {
       {
         title: 'Salads',
         items: [
-          { name: 'Spicy Crab Salad', price: '120', image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=80' },
+          { name: 'Spicy Crab Salad', price: '120', image: 'CRAB SALAD 1.JPG' },
           { name: 'Salmon Salad', price: '270', image: 'https://images.unsplash.com/photo-1551248429-40975aa49f46?auto=format&fit=crop&w=400&q=80' },
         ],
       },
@@ -120,7 +121,7 @@ export class IncredibleFoodComponent implements AfterViewInit {
         title: 'Japanese Grill',
         items: [
           { name: 'Salmon Teriyaki', price: '320', image: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=400&q=80' },
-          { name: 'Chicken Teriyaki', price: '270', image: 'https://images.unsplash.com/photo-1598514983318-2f64f8f4796c?auto=format&fit=crop&w=400&q=80' },
+          { name: 'Chicken Teriyaki', price: '270', image: 'Chicken Teriyaki.jpg' },
         ],
       },
       {
@@ -141,7 +142,7 @@ export class IncredibleFoodComponent implements AfterViewInit {
           { name: 'Octopus Sashimi', price: '215', image: 'https://images.unsplash.com/photo-1562158074-93433edca98e?auto=format&fit=crop&w=400&q=80' },
           { name: 'Seared Salmon Sashimi', price: '170', image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80' },
           { name: 'Seared Tuna Sashimi', price: '170', image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=400&q=80' },
-          { name: 'Crab Sashimi', price: '130', image: 'https://images.unsplash.com/photo-1559742811-822873691df8?auto=format&fit=crop&w=400&q=80' },
+          { name: 'Crab Sashimi', price: '130', image: 'SASHIMI CRAB.JPG' },
           { name: 'Shrimp Sashimi', price: '160', image: 'https://images.unsplash.com/photo-1551248429-40975aa49f46?auto=format&fit=crop&w=400&q=80' },
           { name: 'Shrimp Tempura Sashimi', price: '160', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80' },
           { name: 'Mix Sashimi (10 pieces)', price: '380', image: 'https://images.unsplash.com/photo-1512058560366-cd242d4586ee?auto=format&fit=crop&w=400&q=80' },
@@ -152,7 +153,7 @@ export class IncredibleFoodComponent implements AfterViewInit {
         items: [
           { name: 'Salmon Nigiri', price: '32', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80' },
           { name: 'Tuna Nigiri', price: '30', image: 'https://images.unsplash.com/photo-1562158074-93433edca98e?auto=format&fit=crop&w=400&q=80' },
-          { name: 'Shrimp Nigiri', price: '35', image: 'https://images.unsplash.com/photo-1551248429-40975aa49f46?auto=format&fit=crop&w=400&q=80' },
+          { name: 'Shrimp Nigiri', price: '35', image: 'shrimp nigeri.jpg' },
           { name: 'Octopus Nigiri', price: '45', image: 'https://images.unsplash.com/photo-1562158074-93433edca98e?auto=format&fit=crop&w=400&q=80' },
           { name: 'Eel Nigiri', price: '32', image: 'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?auto=format&fit=crop&w=400&q=80' },
           { name: 'Crab Sticks Nigiri', price: '22', image: 'https://images.unsplash.com/photo-1534422298391-e4f8c170db0a?auto=format&fit=crop&w=400&q=80' },
@@ -172,8 +173,8 @@ export class IncredibleFoodComponent implements AfterViewInit {
           { name: 'Tuna Maki', price: '150', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80' },
           { name: 'Shrimp Maki', price: '170', image: 'https://images.unsplash.com/photo-1551248429-40975aa49f46?auto=format&fit=crop&w=400&q=80' },
           { name: 'Salmon Tempura Maki', price: '170', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80' },
-          { name: 'Crab Maki', price: '120', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80' },
-          { name: 'Eel Maki', price: '130', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80' },
+          { name: 'Crab Maki', price: '120', image: 'Screenshot 2026-03-04 162404.png' },
+          { name: 'Eel Maki', price: '130', image: 'HOSO MAKI EEL.JPG' },
           { name: 'Caviar Maki', price: '150', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80' },
           { name: 'Hoso Cucumber', price: '85', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80' },
           { name: 'Hoso Avocado', price: '120', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80' },
@@ -186,7 +187,7 @@ export class IncredibleFoodComponent implements AfterViewInit {
           { name: 'Salmon Gunkan', price: '80', image: 'https://images.unsplash.com/photo-1579871415088-028c4600f952?auto=format&fit=crop&w=400&q=80' },
           { name: 'Tuna Gunkan', price: '55', image: 'https://images.unsplash.com/photo-1579871415088-028c4600f952?auto=format&fit=crop&w=400&q=80' },
           { name: 'Shrimp Gunkan', price: '55', image: 'https://images.unsplash.com/photo-1579871415088-028c4600f952?auto=format&fit=crop&w=400&q=80' },
-          { name: 'Shrimp Tempura Gunkan', price: '60', image: 'https://images.unsplash.com/photo-1579871415088-028c4600f952?auto=format&fit=crop&w=400&q=80' },
+          { name: 'Shrimp Tempura Gunkan', price: '60', image: 'GUNKAN shrimp tempura.jpg' },
           { name: 'Crab Gunkan', price: '50', image: 'https://images.unsplash.com/photo-1579871415088-028c4600f952?auto=format&fit=crop&w=400&q=80' },
           { name: 'Caviar Gunkan', price: '95', image: 'https://images.unsplash.com/photo-1579871415088-028c4600f952?auto=format&fit=crop&w=400&q=80' },
         ],
@@ -207,7 +208,7 @@ export class IncredibleFoodComponent implements AfterViewInit {
           { name: 'Dynamite Salmon', price: '160', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80' },
           { name: 'Dynamite Tuna', price: '160', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80' },
           { name: 'Dynamite Shrimp Tempura', price: '140', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80' },
-          { name: 'Dynamite Crab', price: '110', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80' },
+          { name: 'Dynamite Crab', price: '110', image: 'crab dynamite.jpg' },
           { name: 'Dynamite Shrimp', price: '130', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80' },
         ],
       },
@@ -249,7 +250,7 @@ export class IncredibleFoodComponent implements AfterViewInit {
           { name: 'Hot Dynamite Roll (4 Pieces)', price: '120', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80' },
           { name: 'Volcano Roll (4 Pieces)', price: '120', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80' },
           { name: 'Spicy Lemon Roll (5 Pieces)', price: '140', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80' },
-          { name: 'Sun Rise Roll (5 Pieces)', price: '140', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80' },
+          { name: 'Sun Rise Roll (5 Pieces)', price: '140', image: 'SUN RISE ROLL.JPG' },
           { name: 'Hot Bermuda (5 Pieces)', price: '150', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80' },
           { name: 'Fried Cheddar Roll (5 Pieces)', price: '150', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80' },
           { name: 'Spider Roll (5 Pieces)', price: '150', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80' },
@@ -270,7 +271,7 @@ export class IncredibleFoodComponent implements AfterViewInit {
           { name: 'New York Roll', price: '130', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80' },
           { name: 'New Style Philadelphia', price: '125', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80' },
           { name: 'Ura Caviar', price: '140', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80' },
-          { name: 'Red Dragon Roll', price: '135', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80' },
+          { name: 'Red Dragon Roll', price: '135', image: 'red draggon.jpg' },
           { name: 'Dragon Roll', price: '140', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80' },
           { name: 'Creamy Lava Roll', price: '125', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80' },
           { name: 'Sun Set Roll', price: '125', image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80' },
@@ -288,7 +289,7 @@ export class IncredibleFoodComponent implements AfterViewInit {
       {
         title: "Chef's Combo Selection",
         items: [
-          { name: 'Combo 12 Pieces', price: '370', image: 'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=400&q=80' },
+          { name: 'Combo 12 Pieces', price: '370', image: 'combo 12.jpg' },
           { name: 'Combo 20 Pieces', price: '600', image: 'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=400&q=80' },
           { name: 'Combo 30 Pieces', price: '895', image: 'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=400&q=80' },
           { name: 'Combo 40 Pieces', price: '1155', image: 'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=400&q=80' },
@@ -315,7 +316,7 @@ export class IncredibleFoodComponent implements AfterViewInit {
   private readonly chineseMenuByCategory: Record<string, MenuSection[]> = {
     ch_soups: [
       {
-        title: 'Soups (شوربات)',
+        title: 'Soups',
         items: [
           { name: 'Shantung Soup', price: '60', image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=400&q=80' },
           { name: 'Mixed Vegetables Soup', price: '70', image: 'https://images.unsplash.com/photo-1547928521-1876fa972162?auto=format&fit=crop&w=400&q=80' },
@@ -329,25 +330,25 @@ export class IncredibleFoodComponent implements AfterViewInit {
     ],
     ch_appetizers: [
       {
-        title: 'Appetizers (مقبلات)',
+        title: 'Appetizers',
         items: [
-          { name: 'Spring Rolls Vegetables', price: '40', image: 'https://images.unsplash.com/photo-1544333346-64e4fe18274d?auto=format&fit=crop&w=400&q=80' },
-          { name: 'Spring Rolls Chicken', price: '70', image: 'https://images.unsplash.com/photo-1544333346-64e4fe18274d?auto=format&fit=crop&w=400&q=80' },
-          { name: 'Spring Rolls Beef', price: '70', image: 'https://images.unsplash.com/photo-1544333346-64e4fe18274d?auto=format&fit=crop&w=400&q=80' },
-          { name: 'Spring Rolls Shrimp', price: '170', image: 'https://images.unsplash.com/photo-1544333346-64e4fe18274d?auto=format&fit=crop&w=400&q=80' },
-          { name: 'Wanton Chicken & Shrimp (10 Pcs) Steamed', price: '60', image: 'https://images.unsplash.com/photo-1563245391-da13a699c43a?auto=format&fit=crop&w=400&q=80' },
-          { name: 'Wanton Chicken & Shrimp (10 Pcs) Fried', price: '50', image: 'https://images.unsplash.com/photo-1563245391-da13a699c43a?auto=format&fit=crop&w=400&q=80' },
-          { name: 'Beef Dumpling (5 Pcs) Steamed', price: '60', image: 'https://images.unsplash.com/photo-1563245391-da13a699c43a?auto=format&fit=crop&w=400&q=80' },
-          { name: 'Beef Dumpling (5 Pcs) Fried', price: '80', image: 'https://images.unsplash.com/photo-1563245391-da13a699c43a?auto=format&fit=crop&w=400&q=80' },
-          { name: 'Shrimp Crackers', price: '45', image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80' },
-          { name: 'Crispy Fried Mushroom', price: '125', image: 'https://images.unsplash.com/photo-1627608224097-cc68453448f2?auto=format&fit=crop&w=400&q=80' },
-          { name: 'Crispy Fried Calamari', price: '290', image: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=400&q=80' },
+          { name: 'Spring Rolls Vegetables', price: '40', image: 'Screenshot 2026-03-04 161506.png' },
+          { name: 'Spring Rolls Chicken', price: '70', image: 'Screenshot 2026-03-04 161506.png' },
+          { name: 'Spring Rolls Beef', price: '70', image: 'Screenshot 2026-03-04 161506.png' },
+          { name: 'Spring Rolls Shrimp', price: '170', image: 'Screenshot 2026-03-04 161506.png' },
+          { name: 'Wanton Chicken & Shrimp (10 Pcs) Steamed', price: '60', image: 'Screenshot 2026-03-04 161506.png' },
+          { name: 'Wanton Chicken & Shrimp (10 Pcs) Fried', price: '50', image: 'Screenshot 2026-03-04 161506.png' },
+          { name: 'Beef Dumpling (5 Pcs) Steamed', price: '60', image: 'Screenshot 2026-03-04 161506.png' },
+          { name: 'Beef Dumpling (5 Pcs) Fried', price: '80', image: 'Screenshot 2026-03-04 161506.png' },
+          { name: 'Shrimp Crackers', price: '45', image: 'Screenshot 2026-03-04 161506.png' },
+          { name: 'Crispy Fried Mushroom', price: '125', image: 'Screenshot 2026-03-04 161506.png' },
+          { name: 'Crispy Fried Calamari', price: '290', image: 'Screenshot 2026-03-04 161506.png' },
         ],
       },
     ],
     ch_salads: [
       {
-        title: 'Salads (سلطات)',
+        title: 'Salads',
         items: [
           { name: 'Chinese Salad', price: '260', image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=400&q=80' },
           { name: 'Cabbage Chili Salad', price: '260', image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=400&q=80' },
@@ -360,7 +361,7 @@ export class IncredibleFoodComponent implements AfterViewInit {
     ],
     ch_beef: [
       {
-        title: 'Beef (أطباق اللحم البقري)',
+        title: 'Beef',
         items: [
           { name: 'Szechuan Beef', price: '270', image: 'https://images.unsplash.com/photo-1534067783941-51c9c23eccfd?auto=format&fit=crop&w=400&q=80' },
           { name: 'Hot Chili Beef', price: '260', image: 'https://images.unsplash.com/photo-1512058560366-cd242d4586ee?auto=format&fit=crop&w=400&q=80' },
@@ -379,7 +380,7 @@ export class IncredibleFoodComponent implements AfterViewInit {
     ],
     ch_chicken: [
       {
-        title: 'Chicken (أطباق الفراخ)',
+        title: 'Chicken',
         items: [
           { name: 'Crispy Fried Chicken Sweet & Sour', price: '215', image: 'https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=400&q=80' },
           { name: 'Crispy Fried Chicken Teriyaki', price: '240', image: 'https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=400&q=80' },
@@ -400,7 +401,7 @@ export class IncredibleFoodComponent implements AfterViewInit {
     ],
     ch_seafood: [
       {
-        title: 'Seafood (المأكولات البحرية)',
+        title: 'Seafood',
         items: [
           { name: 'Crispy Fish Sweet & Sour', price: '245', image: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=400&q=80' },
           { name: 'Crispy Fish Lemon', price: '300', image: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=400&q=80' },
@@ -426,7 +427,7 @@ export class IncredibleFoodComponent implements AfterViewInit {
     ],
     ch_duck: [
       {
-        title: 'Duck (أطباق البط)',
+        title: 'Duck',
         items: [
           { name: 'Sliced Duck with Ginger & Garlic', price: '125', image: 'https://images.unsplash.com/photo-1512058560366-cd242d4586ee?auto=format&fit=crop&w=400&q=80' },
           { name: 'Sliced Duck with Mushroom & Bamboo', price: '160', image: 'https://images.unsplash.com/photo-1512058560366-cd242d4586ee?auto=format&fit=crop&w=400&q=80' },
@@ -438,7 +439,7 @@ export class IncredibleFoodComponent implements AfterViewInit {
     ],
     ch_noodles_rice: [
       {
-        title: 'Noodles (المكرونة)',
+        title: 'Noodles',
         items: [
           { name: 'Grilled Noodles Vegetables', price: '210', image: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=400&q=80' },
           { name: 'Grilled Noodles Chicken', price: '260', image: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=400&q=80' },
@@ -452,7 +453,7 @@ export class IncredibleFoodComponent implements AfterViewInit {
         ],
       },
       {
-        title: 'Fried Rice (الأرز)',
+        title: 'Fried Rice',
         items: [
           { name: 'Fried Rice Vegetables', price: '120', image: 'https://images.unsplash.com/photo-1512058560366-cd242d4586ee?auto=format&fit=crop&w=400&q=80' },
           { name: 'Fried Rice Chicken', price: '100', image: 'https://images.unsplash.com/photo-1512058560366-cd242d4586ee?auto=format&fit=crop&w=400&q=80' },
@@ -466,7 +467,7 @@ export class IncredibleFoodComponent implements AfterViewInit {
     ],
     ch_vegetables: [
       {
-        title: 'Vegetables (أطباق الخضار)',
+        title: 'Vegetables',
         items: [
           { name: 'Mixed Veg With Garlic & Mushrooms', price: '60', image: 'https://images.unsplash.com/photo-1547928521-1876fa972162?auto=format&fit=crop&w=400&q=80' },
           { name: 'Mixed Veg With Shiitake Mushrooms Bamboo', price: '60', image: 'https://images.unsplash.com/photo-1547928521-1876fa972162?auto=format&fit=crop&w=400&q=80' },
@@ -484,9 +485,49 @@ export class IncredibleFoodComponent implements AfterViewInit {
     return [...items];
   });
 
+  readonly displayedSections = computed<MenuSection[]>(() => {
+    const limit = this.itemsLimit();
+    const sections = this.activeSections();
+    let count = 0;
+    const result: MenuSection[] = [];
+    
+    for (const sec of sections) {
+      if (count >= limit) break;
+      
+      if (count + sec.items.length <= limit) {
+        result.push(sec);
+        count += sec.items.length;
+      } else {
+        const allowed = limit - count;
+        result.push({ title: sec.title, items: sec.items.slice(0, allowed) });
+        count += allowed;
+      }
+    }
+    return result;
+  });
+
+  readonly hasMoreItems = computed<boolean>(() => {
+    const total = this.activeSections().reduce((acc, sec) => acc + sec.items.length, 0);
+    return total > this.itemsLimit();
+  });
+
   readonly columns = computed<MenuSection[][]>(() => {
-    const groups = this.activeSections();
+    const groups = this.displayedSections();
     if (!groups.length) return [[], []];
+
+    // Split single-group items evenly across two columns
+    if (groups.length === 1 && groups[0].items.length > 1) {
+      const group = groups[0];
+      const items = group.items;
+      const mid = Math.ceil(items.length / 2);
+      
+      const col1Group: MenuSection = { title: group.title, items: items.slice(0, mid) };
+      // Empty space title signals UI to render an invisible vertical spacing block
+      const col2Group: MenuSection = { title: ' ', items: items.slice(mid) }; 
+      
+      return [[col1Group], [col2Group]];
+    }
+
     const mid = Math.ceil(groups.length / 2);
     return [groups.slice(0, mid), groups.slice(mid)];
   });
@@ -503,11 +544,18 @@ export class IncredibleFoodComponent implements AfterViewInit {
     } else {
       this.activeCategory.set(this.chineseCategories[0].id);
     }
+    
+    this.itemsLimit.set(8);
   }
 
   selectCategory(id: string): void {
     if (id === this.activeCategory()) return;
     this.activeCategory.set(id);
+    this.itemsLimit.set(8);
+  }
+
+  viewMore(): void {
+    this.itemsLimit.set(999);
   }
 
   ngAfterViewInit(): void {

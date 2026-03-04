@@ -191,6 +191,12 @@
   margin-bottom: 10px;
 }
 
+.hidden-title {
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
 .menu-item {
   padding: 15px 10px;
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
@@ -329,8 +335,17 @@
   }
 
   .menu-layout {
-    grid-template-columns: 1fr;
     gap: 36px;
+  }
+}
+
+@media (max-width: 768px) {
+  .menu-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hidden-title {
+    display: none;
   }
 }
 

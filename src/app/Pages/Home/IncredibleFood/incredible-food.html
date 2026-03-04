@@ -30,7 +30,8 @@
             <div class="menu-column" *ngFor="let col of columns(); let i = index" [class.left]="i === 0"
                 [class.right]="i === 1">
                 <div class="menu-group" *ngFor="let group of col">
-                    <h3 class="group-title">{{ group.title }}</h3>
+                    <h3 class="group-title" *ngIf="group.title" [class.hidden-title]="group.title === ' '">{{
+                        group.title === ' ' ? 'Spacer' : group.title }}</h3>
                     <div class="menu-item" *ngFor="let item of group.items">
                         <div class="item-img" *ngIf="item.image">
                             <img [src]="item.image" [alt]="item.name" (error)="onImageError($event)">
@@ -39,8 +40,8 @@
                             <div class="item-main">
                                 <span class="item-name">{{ item.name }}</span>
                                 <span class="item-dots"></span>
-                                <span class="item-price" *ngIf="item.price" [appCountUp]="item.price"
-                                    [shouldCount]="isVisible()">0</span>
+                                <span class="item-price" *ngIf="item.price"><span class="currency-label">EG </span><span
+                                        [appCountUp]="item.price" [shouldCount]="isVisible()">0</span></span>
                             </div>
                         </div>
                     </div>
@@ -48,9 +49,9 @@
             </div>
         </div>
 
-        <div class="view-all-wrapper">
-            <button type="button" class="view-all-btn">
-                View Full Menu
+        <div class="view-all-wrapper" *ngIf="hasMoreItems()">
+            <button type="button" class="view-all-btn" (click)="viewMore()">
+                View More
             </button>
         </div>
     </div>

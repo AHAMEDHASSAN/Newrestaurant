@@ -2,7 +2,7 @@
     background-color: var(--button-bg);
     /* Dark navy */
     color: var(--white);
-    padding: 100px 0 30px;
+    padding: 60px 0 30px;
     font-family: var(--body-font);
 }
 
@@ -14,7 +14,7 @@
 
 .footer-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 40px;
     margin-bottom: 80px;
     align-items: center;
@@ -59,11 +59,27 @@
     border-color: var(--accent-color);
 }
 
-/* logo Column */
-.logo-col {
+/* Contact Column */
+.contact-col {
     display: flex;
-    justify-content: center;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-end;
+    /* Keeps the whole block right aligned */
+}
+
+/* Container for left-aligned content inside the right-aligned block */
+.contact-col-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.contact-info li {
+    justify-content: flex-start;
+}
+
+.col-title::after {
+    left: 0;
 }
 
 .footer-mid-logo {
