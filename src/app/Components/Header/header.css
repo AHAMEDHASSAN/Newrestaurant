@@ -301,8 +301,8 @@
   }
 
   .logo img {
-    height: 50px;
-    /* Slightly smaller for mobile */
+    height: 80px;
+    /* Increased for better visibility on mobile */
   }
 
   .nav-links {
@@ -433,6 +433,11 @@
     color: white;
     /* Ensure text is white */
     opacity: 0.9;
+  }
+
+  .header-actions {
+    transform: translateY(-12px);
+    /* Align with 'CLAMORI' instead of 'Sushi' baseline */
   }
 
   .hamburger {
